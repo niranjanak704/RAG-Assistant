@@ -46,7 +46,7 @@ MAX_SUBQUESTIONS = 4       # cap on how many pieces a question is split into
 MAX_CONTEXT_CHUNKS = 10    # cap on total passages sent to the LLM
 
 # ---------- Upload limits and caching ----------
-MAX_PDF_MB = 50
+MAX_PDF_MB = int(os.getenv("MAX_PDF_MB", "50"))
 # Refuse PDFs that would create more passages than this (protects the API quota
 # when using the Gemini embedding provider; generous for local embeddings).
 MAX_CHUNKS = int(os.getenv("MAX_CHUNKS", "3000" if EMBEDDING_PROVIDER == "local" else "600"))
@@ -69,6 +69,6 @@ def get_api_key() -> str:
     if not key:
         raise RuntimeError(
             "GEMINI_API_KEY not found. Add it to your .env file (local) "
-            "or to Streamlit secrets (deployed)."
+            "or to your hosting platform's environment variables (deployed)."
         )
     return key

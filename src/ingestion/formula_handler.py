@@ -1,12 +1,10 @@
-# Detect equations and keep them with surrounding text
-
 """Detect equations in a PDF and keep them attached to their explanatory text."""
 
 import re
 from dataclasses import dataclass
 from pathlib import Path
 
-import fitz  # PyMuPDF
+import pymupdf as fitz  # PyMuPDF
 
 from src.utils.logger import get_logger
 

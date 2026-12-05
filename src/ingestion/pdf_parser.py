@@ -1,11 +1,10 @@
-# Extract text + page numbers from PDF
 """Extract clean text, page by page, from a PDF."""
 
 import re
 from dataclasses import dataclass
 from pathlib import Path
 
-import fitz  # PyMuPDF
+import pymupdf as fitz  # PyMuPDF
 
 from src.utils.logger import get_logger
 
